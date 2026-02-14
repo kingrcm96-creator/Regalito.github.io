@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amor❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Un Jueguito Para el Amor de Mi Vida 💖</h1>
+
+    <section class="hud" aria-live="polite">
+      <p>Puntos: <span id="score">0</span></p>
+      <p>Mejor Puntaje: <span id="bestScore">0</span></p>
+      <p><strong>Modo:</strong> Clásico</p>
+    </section>
+
+    <div class="stage">
+      <canvas id="game" width="320" height="320" aria-label="Tablero del juego"></canvas>
+    </div>
+
+    <div class="controls" aria-label="Controles del juego">
+      <button id="btnUp">⬆️</button>
+      <div>
+        <button id="btnLeft">⬅️</button>
+        <button id="btnRight">➡️</button>
+      </div>
+      <button id="btnDown">⬇️</button>
+    </div>
+
+    <div class="actions">
+      <button id="btnPause">⏸️ Pausa</button>
+      <button id="btnRestart">🔄 Reiniciar</button>
+      <button id="btnMute">🔈 Sonido</button>
+    </div>
+
+    <!-- 🎁 PREMIO -->
+    <div id="rewardBox">
+      🎁 Premio desbloqueado:
+      <div id="rewardText">Ninguno aún 💕</div>
+
+      <!-- ⭐ QR SORPRESA -->
+      <div id="qrContainer" style="display:none; margin-top:10px;">
+        <p>💌 Escanea para tu sorpresa ❤️</p>
+        <img id="rewardQR"
+             src="qr.png"
+             alt="QR sorpresa"
+             style="width:180px;">
+      </div>
+    </div>
+
+    <section class="player">
+      <h2>Jugador/a</h2>
+      <div class="player-row">
+        <input id="playerName" type="text" placeholder="Escribe tu nombre" />
+        <button id="saveName">💾 Guardar</button>
+      </div>
+    </section>
+
+    <section class="leaderboard">
+      <h2>🏆 Tabla de Récords</h2>
+      <ol id="leaderList"></ol>
+      <div class="leader-actions">
+        <button id="clearBoard">🧹 Limpiar tabla</button>
+      </div>
+    </section>
+
+    <div id="toast" hidden></div>
+  </main>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="musica.mp3"/>
+  </audio>
+  <audio id="sfxEat">
+    <source src="eat.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="sfxLose">
+    <source src="lose.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
